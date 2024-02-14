@@ -37,8 +37,8 @@ const LikedSongsPage = async () => {
       <p className="text-lg text-balance">
         Here are all the songs you&apos;ve liked on Spotify.
       </p>
-      <div className="flex flex-col text-lg text-right">Total: {total} Songs</div>
-      <LikedSongs token={token} data={data} />
+      <div className="flex flex-col text-lg text-right my-2">Total: {total} Songs</div>
+      <LikedSongs token={token} data={data} total={total} />
     </div>
   );
 };

@@ -7,4 +7,4 @@ export const getRandomString = (length) => {
   return randomChars;
 };
 
-export const availableRoutes = ['liked-songs'];
+export const availableRoutes = ['liked-songs', 'playlists'];
