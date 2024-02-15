@@ -7,5 +7,5 @@ body {
 }
 
 * {
-  @apply transition-all duration-200 delay-[50ms];
+  @apply transition-all duration-200 delay-[50ms] scroll-smooth;
 }

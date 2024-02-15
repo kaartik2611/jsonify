@@ -102,8 +102,7 @@ export async function getAccessToken(refresh_token) {
 export const downloadSongs = async (form) => {
   const length = form.get('length');
   const access_token = cookies().get('spotify_access_token')?.value;
-  const { items} = await getLikedSongs(access_token, parseInt(length));
-  console.log(items.length);
+  const { items } = await getLikedSongs(access_token, parseInt(length));
   // create a JSON file and download it
   const data = JSON.stringify(items);
   const blob = new Blob([data], { type: 'application/json' });

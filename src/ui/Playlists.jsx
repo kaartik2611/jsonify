@@ -10,16 +10,21 @@ const Playlists = ({ token, data, total }) => {
 
   const loadMore = async () => {
     const res = await getUserPlaylistsFromOffset(token, offset);
-    console.log(res);
     setPlaylists([...playlists, ...res]);
     setOffset(offset + 20);
   };
 
   const downloadSongs = async (form) => {
     const length = form.get('length');
-    const { items } = await getUserPlaylists(token, length);
-    const data = JSON.stringify(items);
-    const blob = new Blob([data], { type: 'application/json' });
+    let blob_data;
+    if (!length) {
+      const { items } = await getUserPlaylists(token, length);
+      setPlaylists(items);
+      blob_data = JSON.stringify(items);
+    } else {
+      blob_data = JSON.stringify(playlists);
+    }
+    const blob = new Blob([blob_data], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
@@ -67,7 +72,7 @@ const Playlists = ({ token, data, total }) => {
           </li>
         ))}
       </ul>
-      {playlists.length < total && (
+      {(playlists.length < total || tracks.length < total) && (
         <div className="flex justify-center items-center">
           <button
             className="w-28 my-2 px-11py-0.5 border-2 dark:border-zinc-700 border-zinc-400 rounded hover:border-zinc-800 dark:hover:border-zinc-500"

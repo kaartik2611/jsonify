@@ -76,3 +76,46 @@ export const getLikedSongsFromOffset = async (token, offset = 0) => {
   const data = await response.json();
   return data.items;
 };
+
+export const getPlaylistData = async (token, id) => {
+  const response = await fetch(
+    `https://api.spotify.com/v1/playlists/${id}`,
+    middleware(token)
+  );
+  const data = await response.json();
+  return data;
+};
+
+export const getTracksByOffset = async (token, id, offset) => {
+  const res = await fetch(
+    `https://api.spotify.com/v1/playlists/${id}/tracks?offset=${offset}`,
+    middleware(token)
+  );
+  const data = await res.json();
+  return data.items;
+};
+
+export const getAllPlaylistTracks = async (token, id) => {
+  const res = await fetch(`https://api.spotify.com/v1/playlists/${id}/tracks`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+  const data = await res.json();
+
+  let forLoop = Math.ceil((data.total - 100) / 100);
+  for (let i = 0; i < forLoop; i++) {
+    const res = await fetch(
+      `${`https://api.spotify.com/v1/playlists/${id}/tracks`}?offset=${(i + 1) * 100}`,
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+    const datax = await res.json();
+    data.items = [...data.items, ...datax.items];
+  }
+  console.log(data.items);
+  return data.items;
+};

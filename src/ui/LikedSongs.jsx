@@ -7,27 +7,37 @@ import { getLikedSongs, getLikedSongsFromOffset } from '@/utils/server/spotify';
 const LikedSongs = ({ token, data, total }) => {
   const [likedSongs, setLikedSongs] = useState(data);
   const [offset, setOffset] = useState(20);
-  console.log(likedSongs[0]);
   const loadMore = async () => {
     const res = await getLikedSongsFromOffset(token, offset);
-    console.log(res);
     setLikedSongs([...likedSongs, ...res]);
     setOffset(offset + 20);
   };
 
   const downloadSongs = async (form) => {
     const length = form.get('length');
-    const { items } = await getLikedSongs(token, length);
-    items.forEach((item) => {
-      delete item.track.available_markets;
-      delete item.track.album.available_markets;
-      item.track.artists.forEach((artist) => {
-        delete artist.available_markets;
+    let blob_data;
+    if (!length) {
+      const { items } = await getLikedSongs(token, length);
+      setLikedSongs(items);
+      items.forEach((item) => {
+        delete item.track.available_markets;
+        delete item.track.album.available_markets;
+        item.track.artists.forEach((artist) => {
+          delete artist.available_markets;
+        });
       });
-    });
-
-    const data = JSON.stringify(items);
-    const blob = new Blob([data], { type: 'application/json' });
+      blob_data = JSON.stringify(items);
+    } else {
+      likedSongs.forEach((item) => {
+        delete item.track.available_markets;
+        delete item.track.album.available_markets;
+        item.track.artists.forEach((artist) => {
+          delete artist.available_markets;
+        });
+      });
+      blob_data = JSON.stringify(likedSongs);
+    }
+    const blob = new Blob([blob_data], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
@@ -43,15 +53,17 @@ const LikedSongs = ({ token, data, total }) => {
   return (
     <div className="mb-8">
       <div className="flex flex-row justify-end space-x-4">
-        <form action={downloadSongs}>
-          <input type="hidden" name="length" value={likedSongs.length} />
-          <button
-            className=" my-2 px-1.5 py-0.5 border-2 dark:border-zinc-700 border-zinc-400 rounded hover:border-zinc-800 dark:hover:border-zinc-500"
-            type="submit"
-          >
-            Download {likedSongs.length} Songs
-          </button>
-        </form>
+        {(total > 20 || tracks.length < total) && (
+          <form action={downloadSongs}>
+            <input type="hidden" name="length" value={likedSongs.length} />
+            <button
+              className=" my-2 px-1.5 py-0.5 border-2 dark:border-zinc-700 border-zinc-400 rounded hover:border-zinc-800 dark:hover:border-zinc-500"
+              type="submit"
+            >
+              Download {likedSongs.length} Songs
+            </button>
+          </form>
+        )}
         <form action={downloadSongs}>
           <button
             className="w-28 my-2 px-1.5 py-0.5 border-2 dark:border-zinc-700 border-zinc-400 rounded hover:border-zinc-800 dark:hover:border-zinc-500"
@@ -62,7 +74,7 @@ const LikedSongs = ({ token, data, total }) => {
         </form>
       </div>
       <ul className="flex flex-col list-decimal list-inside">
-        {likedSongs.map(({ track, id }, i) => (
+        {likedSongs.map(({ track }, i) => (
           <Link key={track.id + i} href={track.external_urls.spotify} target="_blank">
             <li className="text-sm border-b border-zinc-700 py-0.5 truncate">
               {track.name} -{' '}
