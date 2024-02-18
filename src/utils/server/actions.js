@@ -2,9 +2,9 @@
 import { cookies } from 'next/headers';
 import axios from 'axios';
 import { redirect } from 'next/navigation';
-import { getLikedSongs, getLikedSongsFromOffset } from './spotify';
 
 export async function login() {
+  'use server';
   redirect('/auth/login');
 }
 
@@ -98,17 +98,3 @@ export async function getAccessToken(refresh_token) {
     error: false,
   };
 }
-
-export const downloadSongs = async (form) => {
-  const length = form.get('length');
-  const access_token = cookies().get('spotify_access_token')?.value;
-  const { items } = await getLikedSongs(access_token, parseInt(length));
-  // create a JSON file and download it
-  const data = JSON.stringify(items);
-  const blob = new Blob([data], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = 'liked_songs.json';
-  a.click();
-};
