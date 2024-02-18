@@ -5,20 +5,23 @@ import Link from 'next/link';
 
 export default async function Home() {
   const { isAuth, token } = await authCheck();
-
   if (!isAuth) {
     return (
       <div className="w-full flex flex-col justify-center items-center">
-        <div>
-          <h1 className="font-bold text-2xl text-balance py-2">
-            View and download your Spotify Data in{' '}
-            <span className="text-[#1db954]">JSON</span> format.
+        <div className="sm:my-20">
+          <h1 className="font-black text-3xl text-balance py-6">
+            Play around with your Spotify data ✨
           </h1>
+          <p className="text-xl text-zinc-500 dark:text-zinc-400">
+            <span className="font-serif text-[#1db954] text-2xl">JSONify</span> ables you
+            to explore your Spotify data in{' '}
+            <span className="font-black text-[#1db954]">JSON</span>
+          </p>
         </div>
         <form action={login}>
           <button
             type="submit"
-            className="text-lg m-4 p-2 px-8 rounded-lg border-2 border-transparent hover:border-zinc-800 dark:hover:border-zinc-100 dark:border-zinc-700 border-zinc-400 transition duration-300"
+            className="text-lg m-4 p-2 px-8 rounded-lg border-2 border-transparent hover:border-zinc-800 dark:hover:border-zinc-500 dark:border-zinc-700 border-zinc-400 transition duration-300"
           >
             Login With Spotify
           </button>
@@ -31,7 +34,7 @@ export default async function Home() {
 
   return (
     <div className="w-full flex flex-col">
-      <h1 className="text-5xl font-serif font-semibold tracking-[0.01rem] leading-snug">
+      <h1 className="text-4xl font-serif font-semibold tracking-[0.01rem] leading-snug">
         Hello, {data.display_name}
       </h1>
       <p className="text-2xl my-3 font-black">Available Routes:</p>

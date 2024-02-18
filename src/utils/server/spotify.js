@@ -116,6 +116,14 @@ export const getAllPlaylistTracks = async (token, id) => {
     const datax = await res.json();
     data.items = [...data.items, ...datax.items];
   }
-  console.log(data.items);
   return data.items;
+};
+
+export const getAvailableGenres = async (token) => {
+  const response = await fetch(
+    'https://api.spotify.com/v1/recommendations/available-genre-seeds',
+    middleware(token)
+  );
+  const data = await response.json();
+  return data;
 };

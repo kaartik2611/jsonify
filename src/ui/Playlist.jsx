@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { getAllPlaylistTracks, getTracksByOffset } from '@/utils/server/spotify';
 const Playlist = ({ data, token }) => {
   let total = data.tracks.total;
-  console.log(data);
   const [tracks, setTracks] = useState(data.tracks.items);
 
   const downloadSongs = async (form) => {
@@ -37,7 +36,6 @@ const Playlist = ({ data, token }) => {
 
   const loadMore = async () => {
     const res = await getTracksByOffset(token, data.id, tracks.length);
-    console.log(res);
     setTracks([...tracks, ...res]);
   };
   useEffect(() => {
