@@ -1,11 +1,11 @@
 'use server';
 import { cookies } from 'next/headers';
 import axios from 'axios';
-import { redirect } from 'next/navigation';
+import { permanentRedirect, redirect } from 'next/navigation';
 
 export async function login() {
   'use server';
-  redirect('/auth/login');
+  permanentRedirect('/auth/login');
 }
 
 export async function logout() {
