@@ -6,7 +6,7 @@ import { authCheck } from '@/utils/server/actions';
 
 export const metadata = {
   title: 'JSONify',
-  description: 'Export your Spotify data in JSON',
+  description: 'View your Spotify data in JSON',
 };
 
 export default async function RootLayout({ children }) {
