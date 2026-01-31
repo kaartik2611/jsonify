@@ -1,8 +1,11 @@
-'use client';
-import { updateCookies } from '@/utils/server/actions';
-import { getUserPlaylists, getUserPlaylistsFromOffset } from '@/utils/server/spotify';
-import React, { useEffect, useState } from 'react';
-import Link from 'next/link';
+"use client";
+import { updateCookies } from "@/utils/server/actions";
+import {
+  getUserPlaylists,
+  getUserPlaylistsFromOffset,
+} from "@/utils/server/spotify";
+import React, { useEffect, useState } from "react";
+import Link from "next/link";
 
 const Playlists = ({ token, data, total }) => {
   const [playlists, setPlaylists] = useState(data);
@@ -15,7 +18,7 @@ const Playlists = ({ token, data, total }) => {
   };
 
   const downloadSongs = async (form) => {
-    const length = form.get('length');
+    const length = form.get("length");
     let blob_data;
     if (!length) {
       const { items } = await getUserPlaylists(token, length);
@@ -24,11 +27,11 @@ const Playlists = ({ token, data, total }) => {
     } else {
       blob_data = JSON.stringify(playlists);
     }
-    const blob = new Blob([blob_data], { type: 'application/json' });
+    const blob = new Blob([blob_data], { type: "application/json" });
     const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
+    const a = document.createElement("a");
     a.href = url;
-    a.download = 'Playlists.json';
+    a.download = "Playlists.json";
     a.click();
   };
   useEffect(() => {
@@ -65,14 +68,17 @@ const Playlists = ({ token, data, total }) => {
             <Link href={`/playlist/${id}`} className="block flex-grow ml-1">
               {name}
             </Link>
-            <p className="basis-1/6 font-medium text-xs">{owner.display_name}</p>
+            <p className="basis-1/6 font-medium text-xs">
+              {owner.display_name}
+            </p>
             <p className="basis-1/6 font-mono text-xs text-right">
-              {tracks.total} <span className="font-sans font-medium">Songs</span>
+              {tracks.total}{" "}
+              <span className="font-sans font-medium">Songs</span>
             </p>
           </li>
         ))}
       </ul>
-      {(playlists.length < total || tracks.length < total) && (
+      {playlists.length < total && (
         <div className="flex justify-center items-center">
           <button
             className="w-28 my-2 px-11py-0.5 border-2 dark:border-zinc-700 border-zinc-400 rounded hover:border-zinc-800 dark:hover:border-zinc-500"

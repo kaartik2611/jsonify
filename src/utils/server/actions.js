@@ -17,7 +17,7 @@ export async function login() {
     'playlist-read-private playlist-read-collaborative playlist-modify-public user-read-recently-played playlist-modify-private ugc-image-upload user-follow-modify user-follow-read user-library-read user-library-modify user-read-private user-read-email user-top-read user-read-playback-state';
   const state = getRandomString(16);
 
-  const cookieList = cookies();
+  const cookieList = await cookies();
 
   cookieList.set({
     name: stateKey,
@@ -41,14 +41,14 @@ export async function login() {
 }
 
 export async function logout() {
-  const cookieList = cookies();
+  const cookieList = await cookies();
   cookieList.delete('spotify_access_token');
   cookieList.delete('spotify_refresh_token');
   redirect('/');
 }
 
 export async function updateCookies(token) {
-  const cookieList = cookies();
+  const cookieList = await cookies();
   if (!cookieList.get('spotify_access_token')?.value)
     cookieList.set({
       name: 'spotify_access_token',
@@ -62,7 +62,7 @@ export async function updateCookies(token) {
 }
 
 export async function authCheck() {
-  const cookieList = cookies();
+  const cookieList = await cookies();
   const refresh_token = cookieList.get('spotify_refresh_token');
   const access_token = cookieList.get('spotify_access_token');
 

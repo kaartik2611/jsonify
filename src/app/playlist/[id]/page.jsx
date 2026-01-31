@@ -1,13 +1,14 @@
-import Playlist from '@/ui/Playlist';
-import { authCheck } from '@/utils/server/actions';
-import { getPlaylistData } from '@/utils/server/spotify';
-import React from 'react';
+import Playlist from "@/ui/Playlist";
+import { authCheck } from "@/utils/server/actions";
+import { getPlaylistData } from "@/utils/server/spotify";
+import React from "react";
 
 const PlaylistPage = async ({ params }) => {
-  let { id } = params;
+  const { id } = await params;
+
   const { isAuth, token } = await authCheck();
   if (!isAuth) {
-    redirect('/');
+    redirect("/");
   }
 
   if (!isAuth) {
@@ -15,7 +16,7 @@ const PlaylistPage = async ({ params }) => {
       <div className="w-full flex flex-col justify-center items-center">
         <div>
           <h1 className="font-bold text-2xl text-balance py-2">
-            View and download your Spotify Data in{' '}
+            View and download your Spotify Data in{" "}
             <span className="text-[#1db954]">JSON</span> format.
           </h1>
         </div>
