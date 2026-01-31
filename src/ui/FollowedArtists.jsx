@@ -45,7 +45,7 @@ const FollowedArtists = ({ token, data }) => {
                   className="w-16 h-16 rounded-full object-cover"
                 />
               )}
-              <div className="flex-grow min-w-0">
+              <div className="grow min-w-0">
                 <p className="font-medium text-sm truncate">{artist.name}</p>
                 {artist.genres && artist.genres.length > 0 && (
                   <p className="text-xs text-zinc-600 dark:text-zinc-400 truncate">

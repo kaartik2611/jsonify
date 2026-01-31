@@ -49,14 +49,14 @@ const RecentlyPlayed = ({ token, data }) => {
             <Link
               href={track.external_urls.spotify}
               target="_blank"
-              className="flex-grow truncate"
+              className="grow truncate"
             >
               {track.name} -{" "}
               <span className="font-medium text-xs">
                 {track.artists[0].name}
               </span>
             </Link>
-            <p className="text-xs text-zinc-600 dark:text-zinc-400 ml-2 flex-shrink-0">
+            <p className="text-xs text-zinc-600 dark:text-zinc-400 ml-2 shrink-0">
               {formatDate(played_at)}
             </p>
           </li>

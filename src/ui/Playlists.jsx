@@ -65,7 +65,7 @@ const Playlists = ({ token, data, total }) => {
             className="flex flex-row items-end text-sm border-b border-zinc-700 py-0.5 truncate"
           >
             <p>{1 + i}.</p>
-            <Link href={`/playlist/${id}`} className="block flex-grow ml-1">
+            <Link href={`/playlist/${id}`} className="block grow ml-1">
               {name}
             </Link>
             <p className="basis-1/6 font-medium text-xs">

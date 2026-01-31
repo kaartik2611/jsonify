@@ -23,7 +23,7 @@ const PlaylistPage = async ({ params }) => {
         <form action={login}>
           <button
             type="submit"
-            className="text-lg m-4 p-2 px-8 rounded-lg border-2 border-transparent hover:border-zinc-800 dark:hover:border-zinc-100 dark:border-zinc-700 border-zinc-400 transition duration-300"
+            className="text-lg m-4 p-2 px-8 rounded-lg border-2 border-zinc-400 hover:border-zinc-800 dark:border-zinc-700 dark:hover:border-zinc-100 transition duration-300"
           >
             Login With Spotify
           </button>

@@ -13,7 +13,7 @@ export default async function RootLayout({ children }) {
   const { isAuth } = await authCheck();
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className="flex min-h-screen flex-col items-center bg-gradient-to-b dark:to-zinc-900 dark:from-transparent">
+      <body className="flex min-h-screen flex-col items-center bg-linear-to-b dark:to-zinc-900 dark:from-transparent">
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
@@ -21,7 +21,7 @@ export default async function RootLayout({ children }) {
           disableTransitionOnChange
         >
           <Header isAuth={isAuth} />
-          <main className="w-full flex-grow max-w-2xl px-3">
+          <main className="w-full grow max-w-2xl px-3">
             {children}
           </main>
         </ThemeProvider>

@@ -1,11 +1,37 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
-body {
-  @apply bg-zinc-300 text-zinc-950 dark:bg-zinc-950 dark:text-zinc-300 selection:bg-fuchsia-300 selection:text-fuchsia-800 dark:selection:text-purple-300 dark:selection:bg-purple-900;
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-zinc-50: #fafafa;
+  --color-zinc-100: #f4f4f5;
+  --color-zinc-200: #e4e4e7;
+  --color-zinc-300: #d4d4d8;
+  --color-zinc-400: #a1a1aa;
+  --color-zinc-500: #71717a;
+  --color-zinc-600: #52525b;
+  --color-zinc-700: #3f3f46;
+  --color-zinc-800: #27272a;
+  --color-zinc-900: #18181b;
+  --color-zinc-950: #09090b;
+  --color-fuchsia-300: #f0abfc;
+  --color-fuchsia-800: #86198f;
+  --color-purple-300: #d8b4fe;
+  --color-purple-900: #581c87;
+}
+
+html {
+  @apply bg-zinc-300 text-zinc-950 dark:bg-zinc-950 dark:text-zinc-300;
+}
+
+::selection {
+  @apply bg-fuchsia-300 text-fuchsia-800;
+}
+
+.dark ::selection {
+  @apply bg-purple-900 text-purple-300;
 }
 
 * {
-  @apply transition-all duration-200 delay-[50ms] scroll-smooth;
+  @apply transition-colors duration-200 scroll-smooth;
 }
