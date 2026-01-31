@@ -1,8 +1,8 @@
-'use client';
-import { updateCookies } from '@/utils/server/actions';
-import React, { useEffect, useState } from 'react';
-import Link from 'next/link';
-import { getLikedSongs, getLikedSongsFromOffset } from '@/utils/server/spotify';
+"use client";
+import { updateCookies } from "@/utils/server/actions";
+import React, { useEffect, useState } from "react";
+import Link from "next/link";
+import { getLikedSongs, getLikedSongsFromOffset } from "@/utils/server/spotify";
 
 const LikedSongs = ({ token, data, total }) => {
   const [likedSongs, setLikedSongs] = useState(data);
@@ -14,7 +14,7 @@ const LikedSongs = ({ token, data, total }) => {
   };
 
   const downloadSongs = async (form) => {
-    const length = form.get('length');
+    const length = form.get("length");
     let blob_data;
     if (!length) {
       const { items } = await getLikedSongs(token, length);
@@ -37,11 +37,11 @@ const LikedSongs = ({ token, data, total }) => {
       });
       blob_data = JSON.stringify(likedSongs);
     }
-    const blob = new Blob([blob_data], { type: 'application/json' });
+    const blob = new Blob([blob_data], { type: "application/json" });
     const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
+    const a = document.createElement("a");
     a.href = url;
-    a.download = 'LikedSongs.json';
+    a.download = "LikedSongs.json";
     a.click();
   };
 
@@ -53,7 +53,7 @@ const LikedSongs = ({ token, data, total }) => {
   return (
     <div className="mb-8">
       <div className="flex flex-row justify-end space-x-4">
-        {(total > 20 || tracks.length < total) && (
+        {total > 20 && (
           <form action={downloadSongs}>
             <input type="hidden" name="length" value={likedSongs.length} />
             <button
@@ -75,10 +75,16 @@ const LikedSongs = ({ token, data, total }) => {
       </div>
       <ul className="flex flex-col list-decimal list-inside">
         {likedSongs.map(({ track }, i) => (
-          <Link key={track.id + i} href={track.external_urls.spotify} target="_blank">
+          <Link
+            key={track.id + i}
+            href={track.external_urls.spotify}
+            target="_blank"
+          >
             <li className="text-sm border-b border-zinc-700 py-0.5 truncate">
-              {track.name} -{' '}
-              <span className="font-medium text-xs">{track.artists[0].name}</span>
+              {track.name} -{" "}
+              <span className="font-medium text-xs">
+                {track.artists[0].name}
+              </span>
             </li>
           </Link>
         ))}
