@@ -99,6 +99,3 @@ src/
 - [x] Top items tracking
 - [x] Recently played
 - [x] Followed artists
-- [ ] Advanced filtering and sorting
-- [ ] Batch export options
-- [ ] Custom JSON formatting
